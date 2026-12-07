@@ -1,0 +1,799 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'IRANSansX';
+    font-style: normal;
+    font-weight: 300;
+    src: url('/static/fonts/IRANSansX-Light.ttf') format('truetype');
+}
+
+
+body {
+    font-family: 'IRANSansX';
+    background: transparent;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    position: relative;
+}
+
+/* پنل بالا */
+.top-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.top-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.top-btn:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.top-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* پنل پایین */
+.bottom-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+    background: #111111;
+    padding: 10px;
+    border-radius: 50px;
+}
+
+.bottom-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.bottom-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.bottom-btn.active {
+    background: var(--accent);
+    color: white;
+}
+
+.bottom-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* پنل سمت راست */
+.sidebar {
+    width: 350px;
+    background: transparent;
+    padding: 20px;
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    align-items: center;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* ناحیه اصلی */
+.main-content {
+    background: transparent;
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    overflow: hidden;
+}
+
+.placeholder {
+    display: none;
+}
+
+.main-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    position: relative;
+    z-index: 25;
+}
+
+/* لایه انتخاب */
+.selection-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    z-index: 10;
+}
+
+.selection-box {
+    position: absolute;
+    border: 2px solid #4a90e2;
+    background: rgba(74, 144, 226, 0.1);
+    display: none;
+    pointer-events: none;
+}
+
+/* لایه تیره */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* input توضیحات */
+.prompt-container {
+    position: absolute;
+    z-index: 30;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.prompt-input {
+    width: 300px;
+    padding: 15px;
+    background: #fff;
+    border: 2px solid #4a90e2;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    outline: none;
+}
+
+.prompt-input:focus {
+    border-color: #357abd;
+    box-shadow: 0 4px 25px rgba(74, 144, 226, 0.5);
+}
+
+/* لودینگ */
+.loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border-top: 4px solid #4a90e2;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: #fff;
+    font-size: 16px;
+}
+
+/* استایل‌های Full Process Toggle */
+.full-process-section {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.toggle-switch input[type="checkbox"] {
+    display: none;
+}
+
+.toggle-slider {
+    width: 50px;
+    height: 26px;
+    background: transparent;
+    border-radius: 13px;
+    position: relative;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: all 0.3s;
+}
+
+.toggle-switch input[type="checkbox"]:checked + .toggle-slider {
+    background: #4a90e2;
+}
+
+.toggle-switch input[type="checkbox"]:checked + .toggle-slider::before {
+    transform: translateX(24px);
+}
+
+.toggle-label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* استایل‌های بخش تولید تصویر */
+.generation-section {
+    padding: 15px;
+    margin-top: 15px;
+    background: transparent;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.generation-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.generation-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    align-items: center;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    align-items: center;
+}
+
+.input-group label {
+    font-size: 14px;
+    color: #ccc;
+    font-weight: bold;
+    display: none;
+}
+
+.gen-input {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid #ffffff0d;
+    border-radius: inherit;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+    font-family: 'IRANSansX';
+    text-align: center;
+}
+
+.gen-input:focus {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+textarea.gen-input {
+    resize: vertical;
+    min-height: 150px;
+    max-height: 250px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+textarea.gen-input::-webkit-scrollbar {
+    display: none;
+}
+
+.generate-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+    font-family: 'IRANSansX';
+    margin-top: 10px;
+}
+
+.generate-btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(243, 29, 63, 0.3);
+}
+
+.generate-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* استایل‌های پنل آرشیو پرامپت */
+.prompt-archive-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100%;
+    background: var(--panel-primary);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.prompt-archive-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+.prompt-archive-header h3 {
+    font-size: 16px;
+    color: #fff;
+}
+
+.close-archive-btn {
+    background: transparent;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.close-archive-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.prompt-archive-list {
+    flex: 1;
+    overflow-y: scroll;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.prompt-archive-list::-webkit-scrollbar {
+    display: none;
+}
+
+.prompt-archive-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.prompt-archive-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.prompt-archive-item-text {
+    font-size: 13px;
+    color: var(--primary-color);
+    word-wrap: break-word;
+    line-height: 1.4;
+    margin-right: 60px;
+}
+
+.prompt-archive-item-date {
+    font-size: 10px;
+    color: var(--primary-color);
+    margin-top: 5px;
+    margin-right: 60px;
+}
+
+.archive-empty {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.open-archive-btn {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    background: var(--accent);
+    border: none;
+    border-left: none;
+    border-radius: 0px;
+    color: #fff;
+    cursor: pointer;
+    padding: 15px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 55;
+    transition: all 0.3s;
+}
+
+.open-archive-btn:hover {
+    background: var(--accent-dark);
+}
+
+.prompt-archive-item-actions {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: flex;
+    gap: 5px;
+}
+
+.prompt-archive-item-edit,
+.prompt-archive-item-delete {
+    background: transparent;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    border-radius: 3px;
+}
+
+.prompt-archive-item-edit:hover {
+    color: #4a90e2;
+    background: rgba(74, 144, 226, 0.1);
+}
+
+.prompt-archive-item-delete:hover {
+    color: #ff4444;
+    background: rgba(255, 68, 68, 0.1);
+}
+
+.prompt-archive-item-edit svg,
+.prompt-archive-item-delete svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* استایل‌های اسلایدر */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    background: transparent;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+input[type="range"]:hover {
+    opacity: 1;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 10px;
+    background: transparent;
+    border-radius: 5px;
+}
+
+input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 10px;
+    background: transparent;
+    border-radius: 5px;
+}
+
+/* استایل‌های ابزار نقاشی */
+.brush-tools-section {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.brush-tools-buttons {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+}
+
+.brush-btn,
+.eraser-btn,
+.pencil-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.brush-btn:hover,
+.eraser-btn:hover,
+.pencil-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.brush-btn.active,
+.eraser-btn.active,
+.pencil-btn.active {
+    background: var(--accent);
+    color: white;
+}
+
+.brush-btn svg,
+.eraser-btn svg,
+.pencil-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.brush-size-slider-container {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.brush-size-slider-container.active {
+    display: flex;
+}
+
+.brush-size-slider {
+    width: 100%;
+    padding: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+    font-family: 'IRANSansX';
+    text-align: center;
+}
+
+.brush-size-value {
+    font-size: 12px;
+    color: #ccc;
+}
+
+/* لایه نقاشی */
+.drawing-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    pointer-events: none;
+    background: #ffffff;
+    border: 2px solid #333;
+    border-radius: 5px;
+}
+
+.drawing-canvas.transparent-bg {
+    background: transparent;
+}
+
+.drawing-canvas.active {
+    pointer-events: auto;
+    cursor: crosshair;
+    z-index: 35;
+}
+
+.drawing-canvas.eraser-active {
+    cursor: cell;
+}
+
+/* Comparing Mode */
+.compare-mode-section {
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.compare-panels {
+    display: none;
+    width: 100%;
+    height: 100%;
+    gap: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 50;
+}
+
+.compare-panels.active {
+    display: flex;
+}
+
+.compare-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #444;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.compare-panel-label {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    z-index: 51;
+}
+
+.compare-panel-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+@keyframes panelSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

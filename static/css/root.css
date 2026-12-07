@@ -1,0 +1,33 @@
+:root {
+    --bg-primary: #000;
+    --bg-secondary: #1e1e1e;
+    --bg-input: #101010;
+    --bg-hover: rgba(0,0,0, 0.2);
+    --bg-active: #00ff66;
+    --bg-active-hover: #00cc55;
+    --border-light: rgba(255,255,255,0.1);
+    --border-modal: #333;
+    --border-input: #444;
+    --text-primary: #ffffff;
+    --text-third: #ffffff;
+    --text-f: #ffffff;
+    --text-secondary: #f0f0f0;
+    --bg-border: #101010;
+    --text-muted: #ccc;
+    --text-modal: #eee;
+    --light: rgba(255,255,255,0.1);
+    --accent: #f31d3f;
+    --accent-dark: #b51d36;
+    --accent-light-progress: #ff4766;
+    --accent-dark-progress: #ba142f;
+    --dark-accent: rgba(0,0,0,0.3);
+    --light-accent: rgba(255,255,255,0.7);
+    --user-panel: transparent;
+    --accent-success: #4aff98;
+    --scrollbar-track: #090909;
+    --scrollbar-thumb: #f31d3f;
+    --modal-overlay: rgba(0,0,0,0.7);
+    --bg-notif: #151515;
+    --bg-notif-item: #252525;
+    --loading-bg: #ba142f;
+}
