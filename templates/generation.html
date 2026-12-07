@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تولید تصویر</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/generation.css') }}">
+    <link rel="stylesheet" href="/launcher-root-css">
+</head>
+<body>
+    <div class="generation-container">
+        <!-- پنل بالا -->
+        <div class="top-panel">
+            <button id="backBtn" class="top-btn" title="بازگشت">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <button id="galleryBtn" class="top-btn" title="گالری">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- ناحیه نمایش تصویر -->
+        <div class="generation-main">
+            <div id="imageContainer" class="generation-image-container">
+                <img id="generatedImage" class="generated-image" style="display: none;">
+                
+                <!-- لودینگ -->
+                <div id="loading" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999; pointer-events: none;">
+                    <div style="width: 50px; height: 50px; border: 3px solid rgba(255, 255, 255, 0.1); border-top: 3px solid #ffffff; border-radius: 50%; animation: panelSpin 1s linear infinite;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- پنل پایین -->
+        <div class="generation-bottom-panel">
+            <!-- بخش ویژگی‌های شخصیت -->
+            <div class="generation-controls character-controls">
+                <!-- منوی مدل مو -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="hair" data-target="hairStyle">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2C7 2 4 5 4 9c0 2 .8 3.5 2 4.5V18a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4.5c1.2-1 2-2.5 2-4.5 0-4-3-7-8-7z"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="hairStyleOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="braided hair" data-label="Braided">Braided</button>
+                        <button class="option-btn" data-value="short twintails" data-label="Twintails">Short Twintails</button>
+                        <button class="option-btn" data-value="long wavy hair" data-label="Long Wavy">Long Wavy</button>
+                        <button class="option-btn" data-value="ponytail" data-label="Ponytail">Ponytail</button>
+                        <button class="option-btn" data-value="twin tails" data-label="Twin Tails">Twin Tails</button>
+                        <button class="option-btn" data-value="long straight hair" data-label="Long Straight">Long Straight</button>
+                        <button class="option-btn" data-value="short bob hair" data-label="Short Bob">Short Bob</button>
+                        <button class="option-btn" data-value="long bob hair" data-label="Long Bob">Long Bob</button>
+                        <button class="option-btn" data-value="pixie cut" data-label="Pixie Cut">Pixie Cut</button>
+                        <button class="option-btn" data-value="bun hairstyle" data-label="Bun">Bun</button>
+                        <button class="option-btn" data-value="double bun hairstyle" data-label="Double Bun">Double Bun</button>
+                        <button class="option-btn" data-value="side ponytail" data-label="Side Ponytail">Side Ponytail</button>
+                        <button class="option-btn" data-value="high ponytail" data-label="High Ponytail">High Ponytail</button>
+                        <button class="option-btn" data-value="low ponytail" data-label="Low Ponytail">Low Ponytail</button>
+                        <button class="option-btn" data-value="curly hair" data-label="Curly">Curly</button>
+                        <button class="option-btn" data-value="afro hair" data-label="Afro">Afro</button>
+                        <button class="option-btn" data-value="dreadlocks hairstyle" data-label="Dreadlocks">Dreadlocks</button>
+                        <button class="option-btn" data-value="mohawk hairstyle" data-label="Mohawk">Mohawk</button>
+                        <button class="option-btn" data-value="undercut hairstyle" data-label="Undercut">Undercut</button>
+                        <button class="option-btn" data-value="hime cut hairstyle" data-label="Hime Cut">Hime Cut</button>
+                        <button class="option-btn" data-value="wolf cut hairstyle" data-label="Wolf Cut">Wolf Cut</button>
+                        <button class="option-btn" data-value="mullet hairstyle" data-label="Mullet">Mullet</button>
+                        <button class="option-btn" data-value="shaggy hair" data-label="Shaggy">Shaggy</button>
+                        <button class="option-btn" data-value="layered hair" data-label="Layered">Layered</button>
+                        <button class="option-btn" data-value="blunt bangs hairstyle" data-label="Blunt Bangs">Blunt Bangs</button>
+                        <button class="option-btn" data-value="side swept bangs" data-label="Side Bangs">Side Swept Bangs</button>
+                        <button class="option-btn" data-value="curtain bangs hairstyle" data-label="Curtain Bangs">Curtain Bangs</button>
+                        <button class="option-btn" data-value="french braid hairstyle" data-label="French Braid">French Braid</button>
+                        <button class="option-btn" data-value="fishtail braid hairstyle" data-label="Fishtail Braid">Fishtail Braid</button>
+                        <button class="option-btn" data-value="dutch braid hairstyle" data-label="Dutch Braid">Dutch Braid</button>
+                        <button class="option-btn" data-value="crown braid hairstyle" data-label="Crown Braid">Crown Braid</button>
+                        <button class="option-btn" data-value="space buns hairstyle" data-label="Space Buns">Space Buns</button>
+                        <button class="option-btn" data-value="messy bun hairstyle" data-label="Messy Bun">Messy Bun</button>
+                        <button class="option-btn" data-value="sleek bun hairstyle" data-label="Sleek Bun">Sleek Bun</button>
+                        <button class="option-btn" data-value="half up half down hairstyle" data-label="Half Up">Half Up Half Down</button>
+                        <button class="option-btn" data-value="top knot hairstyle" data-label="Top Knot">Top Knot</button>
+                        <button class="option-btn" data-value="chignon hairstyle" data-label="Chignon">Chignon</button>
+                        <button class="option-btn" data-value="victory rolls hairstyle" data-label="Victory Rolls">Victory Rolls</button>
+                        <button class="option-btn" data-value="beehive hairstyle" data-label="Beehive">Beehive</button>
+                        <button class="option-btn" data-value="finger waves hairstyle" data-label="Finger Waves">Finger Waves</button>
+                        <button class="option-btn" data-value="pigtails hairstyle" data-label="Pigtails">Pigtails</button>
+                        <button class="option-btn" data-value="drill hair" data-label="Drill Hair">Drill Hair</button>
+                        <button class="option-btn" data-value="ahoge hairstyle" data-label="Ahoge">Ahoge</button>
+                        <button class="option-btn" data-value="bob cut with bangs" data-label="Bob w/ Bangs">Bob with Bangs</button>
+                        <button class="option-btn" data-value="asymmetrical bob" data-label="Asymmetrical">Asymmetrical Bob</button>
+                        <button class="option-btn" data-value="inverted bob" data-label="Inverted Bob">Inverted Bob</button>
+                        <button class="option-btn" data-value="stacked bob" data-label="Stacked Bob">Stacked Bob</button>
+                        <button class="option-btn" data-value="razor cut hairstyle" data-label="Razor Cut">Razor Cut</button>
+                        <button class="option-btn" data-value="feathered hairstyle" data-label="Feathered">Feathered</button>
+                        <button class="option-btn" data-value="bouffant hairstyle" data-label="Bouffant">Bouffant</button>
+                        <button class="option-btn" data-value="pageboy haircut" data-label="Pageboy">Pageboy</button>
+                        <button class="option-btn" data-value="bowl cut hairstyle" data-label="Bowl Cut">Bowl Cut</button>
+                        <button class="option-btn" data-value="crew cut hairstyle" data-label="Crew Cut">Crew Cut</button>
+                        <button class="option-btn" data-value="buzz cut hairstyle" data-label="Buzz Cut">Buzz Cut</button>
+                        <button class="option-btn" data-value="faux hawk hairstyle" data-label="Faux Hawk">Faux Hawk</button>
+                        <button class="option-btn" data-value="quiff hairstyle" data-label="Quiff">Quiff</button>
+                        <button class="option-btn" data-value="pompadour hairstyle" data-label="Pompadour">Pompadour</button>
+                        <button class="option-btn" data-value="slicked back hair" data-label="Slicked Back">Slicked Back</button>
+                        <button class="option-btn" data-value="comb over hairstyle" data-label="Comb Over">Comb Over</button>
+                        <button class="option-btn" data-value="side part hairstyle" data-label="Side Part">Side Part</button>
+                        <button class="option-btn" data-value="middle part hairstyle" data-label="Middle Part">Middle Part</button>
+                        <button class="option-btn" data-value="spiky hair" data-label="Spiky">Spiky</button>
+                        <button class="option-btn" data-value="fluffy hair" data-label="Fluffy">Fluffy</button>
+                        <button class="option-btn" data-value="messy hair" data-label="Messy">Messy</button>
+                        <button class="option-btn" data-value="bedhead hairstyle" data-label="Bedhead">Bedhead</button>
+                        <button class="option-btn" data-value="wet look hairstyle" data-label="Wet Look">Wet Look</button>
+                        <button class="option-btn" data-value="emo hairstyle" data-label="Emo">Emo</button>
+                        <button class="option-btn" data-value="gothic lolita hairstyle" data-label="Gothic Lolita">Gothic Lolita</button>
+                        <button class="option-btn" data-value="twin drills hairstyle" data-label="Twin Drills">Twin Drills</button>
+                        <button class="option-btn" data-value="odango hairstyle" data-label="Odango">Odango</button>
+                        <button class="option-btn" data-value="sailor moon hairstyle" data-label="Sailor Moon">Sailor Moon</button>
+                        <button class="option-btn" data-value="hair loop hairstyle" data-label="Hair Loop">Hair Loop</button>
+                        <button class="option-btn" data-value="hair bun with chopsticks" data-label="Chopstick Bun">Bun with Chopsticks</button>
+                        <button class="option-btn" data-value="flower crown hairstyle" data-label="Flower Crown">Flower Crown</button>
+                        <button class="option-btn" data-value="hair ribbon hairstyle" data-label="Hair Ribbon">Hair Ribbon</button>
+                        <button class="option-btn" data-value="hair bow hairstyle" data-label="Hair Bow">Hair Bow</button>
+                        <button class="option-btn" data-value="hair clip hairstyle" data-label="Hair Clip">Hair Clip</button>
+                        <button class="option-btn" data-value="headband hairstyle" data-label="Headband">Headband</button>
+                        <button class="option-btn" data-value="tiara hairstyle" data-label="Tiara">Tiara</button>
+                    </div>
+                </div>
+
+                <!-- منوی رنگ مو -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="palette" data-target="hairColor">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="13.5" cy="6.5" r=".5" fill="white"/>
+                            <circle cx="17.5" cy="10.5" r=".5" fill="white"/>
+                            <circle cx="8.5" cy="7.5" r=".5" fill="white"/>
+                            <circle cx="6.5" cy="12.5" r=".5" fill="white"/>
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="hairColorOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="black hair" data-label="Black">Black</button>
+                        <button class="option-btn" data-value="blonde hair" data-label="Blonde">Blonde</button>
+                        <button class="option-btn" data-value="brown hair" data-label="Brown">Brown</button>
+                        <button class="option-btn" data-value="red hair" data-label="Red">Red</button>
+                        <button class="option-btn" data-value="orange hair" data-label="Orange">Orange</button>       
+                        <button class="option-btn" data-value="cyan hair" data-label="Cyan">Cyan</button>        
+                        <button class="option-btn" data-value="green hair" data-label="Green">Green</button>        
+                        <button class="option-btn" data-value="blue hair" data-label="Blue">Blue</button>
+                        <button class="option-btn" data-value="pink hair" data-label="Pink">Pink</button>
+                        <button class="option-btn" data-value="white hair" data-label="White">White</button>
+                    </div>
+                </div>
+
+                <!-- Height Menu -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="height" data-target="height">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="2" x2="12" y2="22"/>
+                            <polyline points="8 6 12 2 16 6"/>
+                            <polyline points="8 18 12 22 16 18"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="heightOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="very short" data-label="Very Short">Very Short</button>
+                        <button class="option-btn" data-value="short" data-label="Short">Short</button>
+                        <button class="option-btn" data-value="tall" data-label="Tall">Tall</button>
+                        <button class="option-btn" data-value="very tall" data-label="Very Tall">Very Tall</button>
+                    </div>
+                </div>
+
+                <!-- منوی سایز بدن -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="ruler" data-target="bodySize">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 6h16M4 12h12M4 18h8"/>
+                            <circle cx="20" cy="6" r="1" fill="white"/>
+                            <circle cx="20" cy="12" r="1" fill="white"/>
+                            <circle cx="20" cy="18" r="1" fill="white"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="bodySizeOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="thin" data-label="thin">thin</button>
+                        <button class="option-btn" data-value="very thin" data-label="very thin">very thin</button>
+                        <button class="option-btn" data-value="chubby" data-label="chubby">chubby</button>
+                        <button class="option-btn" data-value="very chubby" data-label="very chubby">very chubby</button>
+                    </div>
+                </div>
+
+                <!-- منوی لباس -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="shirt" data-target="clothing">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="clothingOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="Naked" data-label="">Naked</button>  
+                        <button class="option-btn" data-value="Pink T-Shirt , Black Skirt, White Panties, White Socks, Pink hairpin" data-label="Thin White">Pink T-Shirt & Black Skirt</button>      
+                        <button class="option-btn" data-value="white thin tank top, see-through fabric, translucent material, body visible underneath , and white panties" data-label="Thin White">White Top & Panties</button>
+                        <button class="option-btn" data-value="gym outfit, pink sports bra, tight leggings" data-label="Gym Pink">Gym Pink</button>
+                        <button class="option-btn" data-value="gym outfit, white tank top, tight shorts" data-label="Gym White">Gym White</button>
+                        <button class="option-btn" data-value="gym outfit, black sports bra, yoga pants, athletic wear" data-label="Gym Black">Gym Black</button>
+                        <button class="option-btn" data-value="gym outfit, blue crop top, tight yoga pants, sportswear" data-label="Gym Blue">Gym Blue Top</button> 
+                        <button class="option-btn" data-value="Naked with White Socks" data-label="">White Socks Only</button>     
+                      <button class="option-btn" data-value="Naked with White Socks with Pink Top" data-label="">White Socks & Pink Top</button>     
+                        <button class="option-btn" data-value="casual dress" data-label="Casual">Casual Dress</button>
+                        <button class="option-btn" data-value="school uniform" data-label="School">School Uniform</button>
+                        <button class="option-btn" data-value="elegant gown" data-label="Gown">Elegant Gown</button>
+                        <button class="option-btn" data-value="sportswear" data-label="Sport">Sportswear</button>
+                        <button class="option-btn" data-value="business suit" data-label="Business">Business Suit</button>
+                        <button class="option-btn" data-value="traditional dress" data-label="Traditional">Traditional</button>
+                    </div>
+                </div>
+
+                <!-- منوی سن -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="user" data-target="age">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="ageOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="child" data-label="Child">Child</button>
+                        <button class="option-btn" data-value="teenager" data-label="Teen">Teenager</button>
+                        <button class="option-btn" data-value="young adult" data-label="Young">Young Adult</button>
+                        <button class="option-btn" data-value="middle-aged" data-label="Middle">Middle-aged</button>
+                        <button class="option-btn" data-value="elderly" data-label="Elderly">Elderly</button>
+                    </div>
+                </div>
+
+                <!-- منوی نژاد -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="globe" data-target="ethnicity">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="ethnicityOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="caucasian" data-label="Caucasian">Caucasian</button>
+                        <button class="option-btn" data-value="african" data-label="African">African</button>
+                        <button class="option-btn" data-value="east asian" data-label="E. Asian">East Asian</button>
+                        <button class="option-btn" data-value="south asian" data-label="S. Asian">South Asian</button>
+                        <button class="option-btn" data-value="middle eastern" data-label="Mid East">Middle Eastern</button>
+                        <button class="option-btn" data-value="hispanic" data-label="Hispanic">Hispanic</button>
+                    </div>
+                </div>
+
+                <!-- منوی استایل -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="brush" data-target="style">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/>
+                            <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="styleOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="anime style" data-label="Anime">Anime</button>
+                        <button class="option-btn" data-value="realistic style" data-label="Realistic">Realistic</button>
+                        <button class="option-btn" data-value="artistic style" data-label="Artistic">Artistic</button>
+                        <button class="option-btn" data-value="cartoon style" data-label="Cartoon">Cartoon</button>
+                        <button class="option-btn" data-value="watercolor style" data-label="Water">Watercolor</button>
+                        <button class="option-btn" data-value="oil painting style" data-label="Oil">Oil Painting</button>
+                    </div>
+                </div>
+
+                <!-- منوی افکت -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="sparkles" data-target="effect">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="effectOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="water splash effect" data-label="Water">Water Splash</button>
+                        <button class="option-btn" data-value="fire effect" data-label="Fire">Fire</button>
+                        <button class="option-btn" data-value="a lot of cum , cum dripping , cum splash , wet cummy body , covered in cum" data-label="Cum">Maximum Cum</button>
+                        <button class="option-btn" data-value="Pregnant" data-label="Pregnant">Pregnant</button>
+                        <button class="option-btn" data-value="Tied Up in Chain , a lot of Chain" data-label="TiedUpChain">Tied Up Chain</button>    
+                        <button class="option-btn" data-value="Tied Up in Rope , a lot of Rope" data-label="TiedUpRope">Tied Up Rope</button>  
+                        <button class="option-btn" data-value="lightning effect" data-label="Lightning">Lightning</button>
+                        <button class="option-btn" data-value="particle effect" data-label="Particles">Particles</button>
+                        <button class="option-btn" data-value="smoke effect" data-label="Smoke">Smoke</button>
+                    </div>
+                </div>
+
+                <!-- منوی پوزیشن -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="body" data-target="position">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="5" r="3"/>
+                            <path d="M12 8v6M12 14l-4 6M12 14l4 6M12 8l-3-2M12 8l3-2"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="positionOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>
+                        <button class="option-btn" data-value="seductive pose, leaning forward, hand on hip, looking at viewer" data-label="Seductive Lean">Seductive Lean</button>
+                        <button class="option-btn" data-value="seductive pose, arched back, looking back over shoulder" data-label="Seductive Back">Seductive Back</button>
+                        <button class="option-btn" data-value="seductive pose, lying on side, hand supporting head, legs slightly bent" data-label="Seductive Lying">Seductive Lying</button>
+                        <button class="option-btn" data-value="seductive pose, kneeling, hands on thighs, looking up" data-label="Seductive Kneel">Seductive Kneel</button>
+                        <button class="option-btn" data-value="seductive pose, sitting with legs crossed, leaning back, arm behind" data-label="Seductive Sit">Seductive Sit</button>
+                        <button class="option-btn" data-value="seductive pose, bending forward, hands on knees, looking up at viewer" data-label="Seductive Bend">Seductive Bend</button>
+                        <button class="option-btn" data-value="seductive pose, stretching arms up, back arched, hips forward" data-label="Seductive Stretch">Seductive Stretch</button>
+                        <button class="option-btn" data-value="seductive pose, on all fours, back arched, looking at viewer" data-label="Seductive Crawl">Seductive Crawl</button>
+                        <button class="option-btn" data-value="Standing Touching He Own Pussy pose" data-label="Standing">Standing Touching Her Self</button>
+                        <button class="option-btn" data-value="standing pose" data-label="Standing">Standing</button>
+                        <button class="option-btn" data-value="sitting pose" data-label="Sitting">Sitting</button>
+                        <button class="option-btn" data-value="walking pose" data-label="Walking">Walking</button>
+                        <button class="option-btn" data-value="running pose" data-label="Running">Running</button>
+                        <button class="option-btn" data-value="jumping pose" data-label="Jumping">Jumping</button>
+                        <button class="option-btn" data-value="lying down pose" data-label="Lying">Lying Down</button>
+                        <button class="option-btn" data-value="fighting stance" data-label="Fighting">Fighting</button>
+                        <button class="option-btn" data-value="dancing pose" data-label="Dancing">Dancing</button>
+                    </div>
+                </div>
+
+                <!-- منوی بک‌گراند -->
+                <div class="control-group" data-select-group>
+                    <button class="select-trigger" data-icon="image" data-target="background">
+                        <svg class="trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                        <span class="trigger-label"></span>
+                    </button>
+                    <div class="select-options" id="backgroundOptions">
+                        <button class="option-btn" data-value="none" data-label="">None</button>          
+                        <button class="option-btn" data-value="white background" data-label="White">White</button>
+                        <button class="option-btn" data-value="The Tan Door background" data-label="White">Behind The Tan Door</button>          
+                        <button class="option-btn" data-value="black background" data-label="Black">Black</button>
+                        <button class="option-btn" data-value="nature background" data-label="Nature">Nature</button>
+                        <button class="option-btn" data-value="Forest background" data-label="Forest">Forest</button>
+                        <button class="option-btn" data-value="Lab background" data-label="Lab">Lab</button>
+                        <button class="option-btn" data-value="In Hospital" data-label="Hospital">Hospital</button>
+                        <button class="option-btn" data-value="In Gym" data-label="Gym">Gym</button>
+                        <button class="option-btn" data-value="In Child Pink Bed Room ,midnight window in back" data-label="Pink Bedroom">Pink Bedroom</button>                  
+                        <button class="option-btn" data-value="In School Class Room" data-label="School">School</button>
+                        <button class="option-btn" data-value="Cyberpunk Lab background" data-label="Cyber Lab">Cyberpunk Lab</button>
+                        <button class="option-btn" data-value="Cyberpunk Subway background" data-label="Subway">Cyberpunk Subway</button>
+                        <button class="option-btn" data-value="Cyberpunk Underground background" data-label="Underground">Cyberpunk Underground</button>
+                        <button class="option-btn" data-value="Rainy Wet Cyberpunk Street" data-label="Rainy Wet Cyberpunk">Rainy Wet Cyberpunk</button>   
+                        <button class="option-btn" data-value="city background" data-label="City">City</button>
+                        <button class="option-btn" data-value="beach background" data-label="Beach">Beach</button>
+                        <button class="option-btn" data-value="studio background" data-label="Studio">Studio</button>
+                        <button class="option-btn" data-value="fantasy background" data-label="Fantasy">Fantasy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بخش پرامپت و تنظیمات -->
+            <div class="generation-controls prompt-controls">
+                <!-- ورود پرامپت -->
+                <div class="control-group prompt-group">
+                    <textarea dir="ltr" id="genPrompt" class="gen-textarea" placeholder="توضیحات تصویر مورد نظر را بنویسید..."></textarea>
+                </div>
+
+                <!-- تنظیمات ابعاد و مراحل -->
+                <div class="control-group size-group">
+                    <input type="number" id="genWidth" class="gen-input" value="1024" min="64" max="2048" placeholder="عرض">
+                    <span class="size-separator">×</span>
+                    <input type="number" id="genHeight" class="gen-input" value="1824" min="64" max="2048" placeholder="ارتفاع">
+                </div>
+
+                <div class="control-group">
+                    <input type="number" id="genSteps" class="gen-input" value="65" min="1" max="150" placeholder="Steps">
+                </div>
+
+                <!-- دکمه تولید -->
+                <button id="generateBtn" class="generate-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    <span>تولید</span>
+                </button>
+
+                <!-- دکمه آرشیو -->
+                <button id="openArchivePanel" class="archive-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- پنل آرشیو پرامپت -->
+        <div id="promptArchivePanel" class="prompt-archive-panel" style="display: none;">
+            <div class="prompt-archive-header">
+                <h3>آرشیو پرامپت</h3>
+                <button id="closeArchivePanel" class="close-archive-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="promptArchiveList" class="prompt-archive-list">
+                <p class="archive-empty">پرامپتی ذخیره نشده است</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/generation.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ویرایشگر تصویر هوشمند</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="/launcher-root-css">
+</head>
+<body>
+    <div class="container">
+        <!-- پنل بالا -->
+        <div class="top-panel">
+            <button id="generationBtn" class="top-btn" title="تولید تصویر">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+            </button>
+            <button id="newBtn" class="top-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+            </button>
+            <button id="uploadBtn" class="top-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+            </button>
+            <button id="galleryBtn" class="top-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+            </button>
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+        </div>
+
+        <!-- پنل پایین -->
+        <div class="bottom-panel">
+            <button id="clearBtn" class="bottom-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    <line x1="10" y1="11" x2="10" y2="17"/>
+                    <line x1="14" y1="11" x2="14" y2="17"/>
+                </svg>
+            </button>
+            <button id="brushBtn" class="bottom-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/>
+                    <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>
+                </svg>
+            </button>
+            <button id="eraserBtn" class="bottom-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 20H7L3 16a2 2 0 0 1 0-2.83l9-9a2 2 0 0 1 2.83 0l4 4a2 2 0 0 1 0 2.83L11 20"/>
+                    <line x1="18" y1="13" x2="6" y2="5"/>
+                    <line x1="13" y1="18" x2="20" y2="11"/>
+                </svg>
+            </button>
+            <button id="pencilBtn" class="bottom-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- پنل سمت راست -->
+        <div class="sidebar">
+            <!-- آپشن Full Process -->
+            <div class="full-process-section">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="fullProcessToggle">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Full Process</span>
+                </label>
+            </div>
+            
+            <!-- آپشن Prompt Archive -->
+            <div class="full-process-section">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="promptArchiveToggle">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Prompt Archive</span>
+                </label>
+            </div>
+            
+            <!-- آپشن Comparing Mode -->
+            <div class="full-process-section">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="compareModeToggle">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Comparing Mode</span>
+                </label>
+            </div>
+            
+            <!-- بخش تولید تصویر -->
+            <div class="generation-section">
+                <h3 class="generation-title">تولید تصویر</h3>
+                <div class="generation-inputs">
+                    <div class="input-group">
+                        <textarea id="genPrompt" class="gen-input" placeholder="توضیحات تصویر مورد نظر را بنویسید..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="genWidth" class="gen-input" value="512" min="64" max="2048" placeholder="عرض تصویر">
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="genHeight" class="gen-input" value="1024" min="64" max="2048" placeholder="ارتفاع تصویر">
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="genSteps" class="gen-input" value="60" min="1" max="150" placeholder="تعداد Step">
+                    </div>
+                    <button id="generateBtn" class="generate-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                        <span>تولید تصویر</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- اسلایدر سایز قلم -->
+            <div id="brushSizeSliderContainer" class="brush-size-slider-container">
+                <input type="range" id="brushSizeSlider" class="brush-size-slider" min="1" max="100" value="10">
+                <span id="brushSizeValue" class="brush-size-value">سایز: 10</span>
+            </div>
+        </div>
+        
+        <!-- ناحیه اصلی تصویر -->
+        <div class="main-content">
+            <div id="imageContainer" class="image-container">
+                <img id="mainImage" class="main-image" style="display: none;">
+                
+                <!-- لایه نقاشی -->
+                <canvas id="drawingCanvas" class="drawing-canvas"></canvas>
+                
+                <!-- لایه انتخاب -->
+                <div id="selectionLayer" class="selection-layer" style="display: none;">
+                    <div id="selectionBox" class="selection-box"></div>
+                </div>
+                
+                <!-- لایه تیره -->
+                <div id="overlay" class="overlay" style="display: none;"></div>
+                
+                <!-- input توضیحات -->
+                <div id="promptContainer" class="prompt-container" style="display: none;">
+                    <input type="text" id="promptInput" class="prompt-input" placeholder="What Should I Do?">
+                </div>
+                
+                <!-- لودینگ -->
+                <div id="loading" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999; pointer-events: none;">
+                    <div style="width: 50px; height: 50px; border: 3px solid rgba(255, 255, 255, 0.1); border-top: 3px solid #ffffff; border-radius: 50%; animation: panelSpin 1s linear infinite;"></div>
+                </div>
+                
+                <!-- پنل مقایسه -->
+                <div id="comparePanels" class="compare-panels">
+                    <div class="compare-panel">
+                        <span class="compare-panel-label">ورودی</span>
+                        <img id="compareInputImage" class="compare-panel-img" style="display: none;">
+                    </div>
+                    <div class="compare-panel">
+                        <span class="compare-panel-label">خروجی</span>
+                        <img id="compareOutputImage" class="compare-panel-img" style="display: none;">
+                    </div>
+                </div>
+                
+                <!-- پنل آرشیو پرامپت -->
+                <div id="promptArchivePanel" class="prompt-archive-panel" style="display: none;">
+                    <div class="prompt-archive-header">
+                        <h3>آرشیو پرامپت</h3>
+                        <button id="closeArchivePanel" class="close-archive-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="promptArchiveList" class="prompt-archive-list">
+                        <p class="archive-empty">پرامپتی ذخیره نشده است</p>
+                    </div>
+                </div>
+                
+                <!-- دکمه باز کردن آرشیو -->
+                <button id="openArchivePanel" class="open-archive-btn" style="display: flex;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="/launcher-target-menu"></script>
+</body>
+</html>

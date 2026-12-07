@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گالری تصاویر</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/root.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+</head>
+<body>
+    <div class="gallery-container">
+        <div class="gallery-header">
+            <h1>گالری تصاویر</h1>
+            <button id="backBtn" class="back-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div id="galleryGrid" class="gallery-grid">
+        </div>
+    </div>
+    
+    <div id="editPromptModal" class="edit-prompt-modal">
+        <div class="edit-prompt-content">
+            <h2>ویرایش با AI</h2>
+            <textarea id="editPromptTextarea" class="edit-prompt-textarea" placeholder="پرامپت خود را بنویسید..."></textarea>
+            <div class="edit-prompt-buttons">
+                <button id="editPromptSend" class="edit-prompt-send">ارسال</button>
+                <button id="editPromptCancel" class="edit-prompt-cancel">لغو</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="imageViewerModal" class="image-viewer-modal">
+        <img id="imageViewerImg" src="" alt="">
+    </div>
+    
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>در حال پردازش</p>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+</body>
+</html>
